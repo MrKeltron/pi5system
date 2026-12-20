@@ -16,6 +16,7 @@ your Pi's name (for example `raspberrypi`) or its address. All logins are in
     8. Clock & power widget
     9. Cooling, temperature guard and overclock
    10. Troubleshooting and undo
+   11. Moving to a new boot drive
 ```
 
 ## 1. Reaching the Pi
@@ -196,3 +197,24 @@ If it stops early, finishes with `failed: 1` or more, or the Pi freezes, go one 
 
 **Undo**: `sudo pi5system uninstall` (menu) or `sudo ./uninstall.sh --all`. Changed system files
 come back from `/etc/pi5system/backups`; NAS files are never deleted.
+
+## 11. Moving to a new boot drive
+
+A full, bootable copy of the system drive can live on the NAS (for example
+`~/NAS/Backups/pi5-boot-drive/<name>.img` plus a `.sha256` checksum). To move to a new drive (USB
+SSD, bigger SD card):
+
+1. Plug the new drive into the Pi with a USB adapter.
+2. Open **Raspberry Pi Imager** on the Pi (`sudo apt install rpi-imager` if it's missing).
+3. **Device**: Raspberry Pi 5. **Operating system**: scroll down, *Use custom*, pick the `.img` file.
+   **Storage**: the new drive (check the size so you don't pick the NAS drive).
+4. Click Next, answer **No** to "apply OS customisation", confirm, and wait for write + verify.
+5. Shut down, **take the old SD card out** (both drives use the same names, so never boot with both
+   in), connect the new drive, power on.
+
+On the first boot the system grows to fill the whole new drive by itself. Everything (apps,
+passwords, settings) is exactly as it was when the image was made. Keep the old SD card as a
+spare until you're happy with the new drive.
+
+From a PC instead: install Raspberry Pi Imager there, open `\\<pi>\NAS\Backups\pi5-boot-drive`, and
+pick the image with *Use custom* (copying it to the PC first is faster than reading it over Wi-Fi).
