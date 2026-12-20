@@ -8,6 +8,7 @@ case ${1:-help} in
   install)    shift; exec "$DIR/install.sh" "$@" ;;
   uninstall)  shift; exec "$DIR/uninstall.sh" "$@" ;;
   passwords)  exec "$DIR/install.sh" --passwords ;;
+  passwd)     shift; exec "$DIR/tools/change-passwords.sh" "$@" ;;
   logs)
     if [[ -n ${2:-} ]]; then exec docker logs --tail 100 -f "$2"; fi
     ls -1t /var/log/pi5system/ 2>/dev/null | head -5 | sed 's#^#/var/log/pi5system/#' ;;
@@ -21,6 +22,7 @@ pi5system $(cat "$DIR/VERSION")
   pi5system install [parts]    install or repair (menu if no parts are given)
   pi5system uninstall [parts]  remove parts (menu if none are given)
   pi5system passwords          every login and address
+  pi5system passwd [apps]      change passwords (menu; new passwords are typed hidden)
   pi5system logs [container]   recent install logs, or follow one app's log (pi5system logs plex)
   pi5system stress [seconds]   CPU stress test that stops itself at 73°C
   pi5system version

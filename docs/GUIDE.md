@@ -189,7 +189,7 @@ If it stops early, finishes with `failed: 1` or more, or the Pi freezes, go one 
 | Something is broken | `sudo pi5system install` repairs and re-applies everything |
 | What's running? | `pi5system status` |
 | Forgot a password | `pi5system passwords` |
-| Change a password | edit `~/pi-server/secrets/passwords.env`, then `sudo pi5system install` (the chat site and Portainer keep the password you set inside them) |
+| Change a password | `sudo pi5system passwd` (pick apps, type the new password; it's applied and the logins file is updated) |
 | AI Hat shows "not found" | `sudo systemctl restart hailo-ollama-kick`, then `dmesg \| grep hailo` |
 | NAS drive missing after restart | check the cable, then `sudo mount -a` |
 | Pi feels slow | dashboard: temperature (cooler) and RAM (close big AI models) |

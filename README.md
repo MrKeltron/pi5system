@@ -85,6 +85,7 @@ pi5system status             what is installed and running
 pi5system install [parts]    install or repair
 pi5system uninstall [parts]  remove parts
 pi5system passwords          every login and address
+pi5system passwd [apps]      change passwords (typed hidden, applied to the apps)
 pi5system logs [container]   install logs, or follow one app's log
 pi5system stress [seconds]   CPU stress test that stops itself at 73°C
 ```

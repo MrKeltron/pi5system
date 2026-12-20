@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- `pi5system passwd`: change app passwords from a menu (hidden input, or generate a strong one);
+  applies them to each app and updates the logins file.
+- Uninstaller: `--yes` works without questions, new `--dry-run`.
+- Unattended installs no longer remove a snap Docker unless `PI5_REMOVE_SNAP_DOCKER=1`.
+- Guide: moving to a new boot drive.
+
 ## 1.0.0
 
 First release.
