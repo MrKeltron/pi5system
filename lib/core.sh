@@ -72,7 +72,11 @@ save_settings() {
 # ---------------- secrets ----------------
 SECRET_NAMES=(PORTAINER_PASS WEBUI_PASS SMB_PASS FILEBROWSER_PASS GUAC_PASS RDP_PASS DASH_PASS)
 
-gen_pass() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c "${1:-20}"; }
+# Easy to read and type: no 0/O, 1/l/I look-alikes, in dash-separated groups of 5 (e.g. 4 groups).
+gen_pass() {
+  local raw; raw=$(LC_ALL=C tr -dc 'abcdefghijkmnpqrstuvwxyzACDEFGHJKLMNPQRTUVWXY23456789' </dev/urandom | head -c 20)
+  printf '%s-%s-%s-%s' "${raw:0:5}" "${raw:5:5}" "${raw:10:5}" "${raw:15:5}"
+}
 
 # Creates any missing password (existing ones are kept, so re-running never changes your logins).
 ensure_secrets() {
@@ -81,7 +85,7 @@ ensure_secrets() {
   chmod 700 "$PI5_DIR/secrets"
   [[ -f $f ]] || { install -m 600 -o "$PI5_UID" -g "$PI5_GID" /dev/null "$f"; echo "# pi5system passwords. Keep this file private." >"$f"; }
   for n in "${SECRET_NAMES[@]}"; do
-    grep -q "^$n=" "$f" || echo "$n=$(gen_pass 20)" >>"$f"
+    grep -q "^$n=" "$f" || echo "$n=$(gen_pass)" >>"$f"
   done
   chown "$PI5_UID:$PI5_GID" "$f"; chmod 600 "$f"
   load_secrets
