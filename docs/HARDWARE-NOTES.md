@@ -37,6 +37,10 @@ driver's own counters (`/sys/devices/platform/axi/1002000000.v3d/gpu_stats`), th
 24% busy on a 1080p desktop, mostly the GNOME shell itself, the system monitor app (which redraws
 graphs constantly) and Electron apps. glmark2 (720p, off-screen) scored 344 at the stock 960 MHz.
 
+`gpu_freq=1000` (+4%) ran 8 minutes of glmark2 with no GPU errors or throttling, peaking at 65°C,
+so it is a safe small bump; it will not fix a desktop that feels slow, since the GPU is rarely the
+bottleneck.
+
 ## AI HAT+ 2 boot hang
 
 With the Hailo driver installed normally, the kernel loaded it from the early-boot image
