@@ -20,6 +20,21 @@ ai_webui_token() {
     -d "$(jq -n --arg e "$PI5_USER@$PI5_HOSTNAME.local" --arg p "$WEBUI_PASS" '{email:$e,password:$p}')" | jq -r '.token // empty'
 }
 
+# Small models can't handle Open WebUI's built-in tools (a long tool list goes with every chat):
+# the Hailo server rejects the request and CPU models overflow their context. Turn them off for
+# every model, and skip the slow "thinking" step on the CPU model.
+ai_tune() {
+  local tok=$1 api=http://127.0.0.1:3000/api/v1 cfg body
+  cfg=$(curl -fs "$api/configs/models" -H "Authorization: Bearer $tok") || { warn "Couldn't read the chat site's model settings"; return 1; }
+  curl -fs -X POST "$api/configs/models" -H "Authorization: Bearer $tok" -H 'Content-Type: application/json' \
+    -d "$(jq -c '.DEFAULT_MODEL_METADATA=((.DEFAULT_MODEL_METADATA // {}) * {capabilities:{builtin_tools:false}})' <<<"$cfg")" >/dev/null \
+    || { warn "Couldn't update the chat site's model settings"; return 1; }
+  body=$(jq -n --arg m "$PI5_AI_MODEL" '{id:$m,base_model_id:null,name:$m,meta:{capabilities:{builtin_tools:false}},params:{think:false},is_active:true}')
+  curl -fs -X POST "$api/models/create" -H "Authorization: Bearer $tok" -H 'Content-Type: application/json' -d "$body" >/dev/null 2>&1 ||
+    curl -fs -X POST "$api/models/model/update" -H "Authorization: Bearer $tok" -H 'Content-Type: application/json' -d "$body" >/dev/null 2>&1
+  ok "Models set up for small-model chat (built-in tools off, quick answers on $PI5_AI_MODEL)"
+}
+
 ai_install() {
   install -d -o "$PI5_UID" -g "$PI5_GID" "$PI5_DIR/data/ollama" "$PI5_DIR/data/open-webui"
   ai_render
@@ -56,6 +71,7 @@ ai_install() {
         && ok "$PI5_AI_MODEL ready" || warn "Model download failed; get it later in the chat site (Settings > Models)"
     fi
   fi
+  [[ -n ${tok:-} ]] && ai_tune "$tok"
   ok "Pi AI: http://$PI5_HOSTNAME:3000  (email $PI5_USER@$PI5_HOSTNAME.local, password WEBUI_PASS)"
 }
 
