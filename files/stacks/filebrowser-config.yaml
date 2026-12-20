@@ -11,7 +11,7 @@ auth:
   methods:
     password:
       enabled: true
-      minLength: 12
+      minLength: 8
       signup: false
 frontend:
   name: "Pi NAS"
