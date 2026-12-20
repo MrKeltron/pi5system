@@ -1,0 +1,11 @@
+[Unit]
+Description=Load the AI Hat driver late in boot and start its chat server
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/hailo-ollama-kick
+
+[Install]
+WantedBy=multi-user.target

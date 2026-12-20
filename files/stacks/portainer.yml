@@ -1,0 +1,13 @@
+# Portainer: the app that starts, stops, edits, adds and removes all the other apps. (pi5system)
+# Managed by install.sh with plain docker compose (it can't manage itself).
+services:
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${PI5_DIR}/data/portainer:/data

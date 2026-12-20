@@ -1,0 +1,24 @@
+# Remote desktop in the browser (Apache Guacamole) -> the Pi's own RDP (3389 login, 3390 live screen) and SSH.
+# Logins and connections: ${PI5_DIR}/data/guacamole/home/user-mapping.xml  (pi5system)
+services:
+  guacd:
+    image: guacamole/guacd:1.6.0
+    container_name: guacd
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ${PI5_DIR}/data/guacamole/transfer:/transfer
+  guacamole:
+    image: guacamole/guacamole:1.6.0
+    container_name: guacamole
+    restart: unless-stopped
+    depends_on: [guacd]
+    ports:
+      - "8085:8080"
+    environment:
+      GUACD_HOSTNAME: guacd
+      GUACD_PORT: "4822"
+      REMOTE_IP_VALVE_ENABLED: "true"
+    volumes:
+      - ${PI5_DIR}/data/guacamole/home:/etc/guacamole:ro

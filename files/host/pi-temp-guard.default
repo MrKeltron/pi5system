@@ -1,0 +1,5 @@
+# pi-temp-guard settings (pi5system). Restart after editing: sudo systemctl restart pi-temp-guard
+HOT=${PI5_TEMP_HOT}
+COOL=${PI5_TEMP_COOL}
+# Highest CPU speed allowed, in kHz (2600000 = 2.6 GHz). Empty = whatever config.txt allows.
+MAX_KHZ=${PI5_CPU_MAX}

@@ -1,0 +1,17 @@
+# File Browser (Quantum) settings (pi5system)
+http:
+  port: 80
+  baseURL: "/"
+server:
+  sources:
+    - path: "/srv"
+      name: "NAS"
+auth:
+  adminUsername: ${PI5_USER}
+  methods:
+    password:
+      enabled: true
+      minLength: 12
+      signup: false
+frontend:
+  name: "Pi NAS"

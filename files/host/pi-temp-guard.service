@@ -1,0 +1,10 @@
+[Unit]
+Description=Pi temperature guard (keeps the CPU under its temperature limit)
+
+[Service]
+ExecStart=/usr/local/bin/pi-temp-guard
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

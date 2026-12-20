@@ -1,0 +1,48 @@
+# Pi AI: chat website + OpenAI-compatible API on port 3000 (pi5system)
+#  ollama        runs models on the Pi's CPU
+#  hailo-ollama  runs models on the AI HAT+ 2 (Hailo-10H): fast, keeps the CPU free
+#  open-webui    the chat website and API, talks to both
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ${PI5_DIR}/data/ollama:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: "5m"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_CONTEXT_LENGTH: "4096"
+    # Hard memory cap: a model too big for the Pi gets stopped instead of freezing everything.
+    mem_limit: 3500m
+    memswap_limit: 3500m
+# >>> hailo
+  hailo-ollama:
+    image: local/hailo-ollama:5.1.1
+    container_name: hailo-ollama
+    restart: unless-stopped
+    devices:
+      - /dev/hailo0:/dev/hailo0
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ${PI5_DIR}/data/hailo-ollama/blob:/usr/share/hailo-ollama/models/blob
+# <<< hailo
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    depends_on: [ollama]
+    ports:
+      - "3000:8080"
+    volumes:
+      - ${PI5_DIR}/data/open-webui:/app/backend/data
+    environment:
+      OLLAMA_BASE_URLS: "${PI5_OLLAMA_URLS}"
+      ENABLE_OPENAI_API: "false"
+      WEBUI_NAME: "Pi AI"
+      TZ: "${PI5_TZ}"
+    mem_limit: 1500m

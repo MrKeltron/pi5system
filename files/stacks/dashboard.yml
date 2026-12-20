@@ -1,0 +1,20 @@
+# Pi Home dashboard (http://${PI5_HOSTNAME}). Code lives in ${PI5_DIR}/dashboard. (pi5system)
+services:
+  dashboard:
+    image: python:3.13-slim
+    container_name: dashboard
+    restart: unless-stopped
+    command: ["python3", "-u", "/app/server.py"]
+    ports:
+      - "80:80"
+    environment:
+      DASH_PASS: "${DASH_PASS}"
+      HOSTNAME_OVERRIDE: "${PI5_HOSTNAME}"
+      TZ: "${PI5_TZ}"
+    volumes:
+      - ${PI5_DIR}/dashboard:/app:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /run/pi-power:/run/pi-power:ro
+      - ${PI5_DIR}:/disks/sd:ro
+      - ${PI5_NAS}:/disks/nas:ro
+      - /etc/localtime:/etc/localtime:ro

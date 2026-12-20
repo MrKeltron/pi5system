@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi Home: log in</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"></head>
+<body><form class="login" method="post" action="/login">
+<h1>&gt;_ Pi Home</h1><div class="meta">{{HOST}} dashboard</div>
+<input type="password" name="password" placeholder="Dashboard password" autofocus autocomplete="current-password">
+<div class="err" id="err"></div><button class="btn" type="submit">Log in</button></form>
+<script>if(location.search.includes('bad'))document.getElementById('err').textContent='Wrong password, try again.';</script>
+</body></html>

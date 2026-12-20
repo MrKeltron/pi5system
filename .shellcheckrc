@@ -1,0 +1,2 @@
+# Components are sourced into install.sh/uninstall.sh and share variables across files.
+disable=SC2034

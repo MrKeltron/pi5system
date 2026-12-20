@@ -1,0 +1,15 @@
+/* Pi Clock & Power: same palette as Pi Home and the OLED screen */
+.pcp-desk { background-color: rgba(10,14,19,0.78); border: 1px solid #1f2a36; border-radius: 12px;
+  padding: 16px 22px; font-family: "JetBrains Mono","DejaVu Sans Mono",monospace; color: #d7e0ea; }
+.pcp-head { color: #38d6e8; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.pcp-time { font-size: 64px; font-weight: bold; color: #d7e0ea; }
+.pcp-ampm { font-size: 20px; color: #7c8a99; padding-left: 6px; padding-top: 38px; }
+.pcp-date { font-size: 15px; color: #7c8a99; padding-bottom: 8px; }
+.pcp-row { font-size: 15px; color: #d7e0ea; spacing: 18px; }
+.pcp-k { color: #7c8a99; font-size: 11px; letter-spacing: 1px; }
+.pcp-v { font-size: 20px; font-weight: bold; }
+.pcp-ok { color: #3ddc84; } .pcp-warn { color: #f5b942; } .pcp-bad { color: #ff5c5c; } .pcp-cyan { color: #38d6e8; }
+.pcp-panel { font-family: "JetBrains Mono","DejaVu Sans Mono",monospace; font-weight: bold; }
+.pcp-menu { padding: 6px 10px; spacing: 4px; font-family: "JetBrains Mono","DejaVu Sans Mono",monospace; min-width: 260px; }
+.pcp-menu .pcp-time { font-size: 40px; }
+.pcp-menu .pcp-ampm { padding-top: 20px; font-size: 16px; }

@@ -1,0 +1,15 @@
+# Trade Radar (Polymarket alerts to your phone via ntfy). Code and state live in ${PI5_TRADE_RADAR_DIR}. (pi5system)
+services:
+  trade-radar:
+    image: python:3.13-slim
+    container_name: trade-radar
+    restart: unless-stopped
+    user: "${PI5_UID}:${PI5_GID}"
+    working_dir: /app
+    command: ["python3", "-u", "/app/trade_radar.py"]
+    environment:
+      TZ: "${PI5_TZ}"
+      HOME: /app
+    volumes:
+      - ${PI5_TRADE_RADAR_DIR}:/app
+      - /etc/localtime:/etc/localtime:ro

@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Reads the Pi 5's power sensor (PMIC) every 2 s and writes /run/pi-power/power.json.
+/dev/vcio is root-only, so this small service shares the numbers with the desktop widget
+and the Pi Home dashboard. Watts = sum of volts x amps over the board's power rails
+(USB devices and the NAS drive are not included)."""
+import json, os, re, subprocess, time
+OUT_DIR = "/run/pi-power"; OUT = OUT_DIR + "/power.json"
+rx = re.compile(r"^\s*(\S+)_([AV]) (?:current|volt)\(\d+\)=([\d.]+)[AV]", re.M)
+os.makedirs(OUT_DIR, exist_ok=True); os.chmod(OUT_DIR, 0o755)
+def read():
+    txt = subprocess.run(["vcgencmd", "pmic_read_adc"], capture_output=True, text=True, timeout=5).stdout
+    amps, volts = {}, {}
+    for rail, kind, val in rx.findall(txt):
+        (amps if kind == "A" else volts)[rail] = float(val)
+    rails = {r: round(amps[r] * volts[r], 3) for r in amps if r in volts}
+    core = rails.get("VDD_CORE", 0.0)
+    return {"time": time.time(), "watts": round(sum(rails.values()), 2), "core_watts": round(core, 2),
+            "input_volts": round(volts.get("EXT5V", 0.0), 3), "rails": rails}
+while True:
+    try:
+        data = read()
+        tmp = OUT + ".tmp"
+        with open(tmp, "w") as f: json.dump(data, f)
+        os.chmod(tmp, 0o644); os.replace(tmp, OUT)
+    except Exception as e:
+        print("read failed:", e, flush=True)
+    time.sleep(2)

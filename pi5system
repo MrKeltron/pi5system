@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# pi5system: everyday commands for your Pi server (installed as /usr/local/bin/pi5system).
+DIR=$(dirname "$(readlink -f "$0")")
+settings_dir() { awk -F= '/^PI5_DIR=/{print $2}' /etc/pi5system/settings.env 2>/dev/null | tr -d "'\""; }
+
+case ${1:-help} in
+  status)     exec "$DIR/install.sh" --status ;;
+  install)    shift; exec "$DIR/install.sh" "$@" ;;
+  uninstall)  shift; exec "$DIR/uninstall.sh" "$@" ;;
+  passwords)  exec "$DIR/install.sh" --passwords ;;
+  logs)
+    if [[ -n ${2:-} ]]; then exec docker logs --tail 100 -f "$2"; fi
+    ls -1t /var/log/pi5system/ 2>/dev/null | head -5 | sed 's#^#/var/log/pi5system/#' ;;
+  stress)     shift; exec "$(settings_dir)/tools/stress-check.sh" "$@" ;;
+  version)    cat "$DIR/VERSION" ;;
+  *)
+    cat <<HELP
+pi5system $(cat "$DIR/VERSION")
+
+  pi5system status             what is installed and running
+  pi5system install [parts]    install or repair (menu if no parts are given)
+  pi5system uninstall [parts]  remove parts (menu if none are given)
+  pi5system passwords          every login and address
+  pi5system logs [container]   recent install logs, or follow one app's log (pi5system logs plex)
+  pi5system stress [seconds]   CPU stress test that stops itself at 73°C
+  pi5system version
+HELP
+    ;;
+esac

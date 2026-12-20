@@ -1,0 +1,11 @@
+[Unit]
+Description=Pi power sensor reader (for the desktop widget and dashboard)
+
+[Service]
+ExecStart=/usr/local/bin/pi-power-monitor
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+{
+  "uuid": "pi-clock-power@pi5system",
+  "name": "Pi Clock & Power",
+  "description": "Desktop clock with live power draw and temperature, plus a top-bar power menu (lock, restart, shut down). Terminal look to match Pi Home.",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "version": 1
+}

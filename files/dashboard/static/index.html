@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi Home</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"></head>
+<body><div class="wrap">
+<header><div class="host"><span class="dot">●</span> <span id="host">{{HOST}}</span></div>
+<div class="meta">up <b id="up">-</b> &nbsp;·&nbsp; load <b id="load">-</b> &nbsp;·&nbsp; <b id="clock">-</b></div></header>
+<h2>System</h2>
+<div class="stats">
+ <div class="stat"><div class="k">CPU</div><div class="v" id="cpu">-</div><div class="s" id="mhz"></div><div class="bar"><i id="cpub"></i></div></div>
+ <div class="stat"><div class="k">TMP</div><div class="v" id="tmp">-</div><div class="s" id="fan"></div><div class="bar"><i id="tmpb"></i></div></div>
+ <div class="stat"><div class="k">PWR</div><div class="v" id="pwr">-</div><div class="s">board, excl. USB</div><div class="bar"><i id="pwrb"></i></div></div>
+ <div class="stat"><div class="k">RAM</div><div class="v" id="ram">-</div><div class="s" id="rams"></div><div class="bar"><i id="ramb"></i></div></div>
+ <div class="stat" id="d0"><div class="k">SD CARD</div><div class="v">-</div><div class="s"></div><div class="bar"><i></i></div></div>
+ <div class="stat" id="d1"><div class="k">NAS DRIVE</div><div class="v">-</div><div class="s"></div><div class="bar"><i></i></div></div>
+ <div class="stat"><div class="k">AI HAT</div><div class="v" id="hat">-</div><div class="s">Hailo-10H · 40 TOPS</div></div>
+</div>
+<h2>Apps</h2>
+<div class="apps" id="apps"></div>
+<footer><span>Pi Home · plain Python, no trackers · <a href="/logout">log out</a></span><span id="note"></span></footer>
+</div><script src="/app.js"></script></body></html>

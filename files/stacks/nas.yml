@@ -1,0 +1,29 @@
+# NAS: Windows/Mac/Linux file sharing (Samba) + a web file manager (File Browser) (pi5system)
+services:
+  samba:
+    image: dockurr/samba:latest
+    container_name: samba
+    restart: unless-stopped
+    ports:
+      - "445:445"
+    environment:
+      NAME: "NAS"
+      USER: "${PI5_USER}"
+      PASS: "${SMB_PASS}"
+      UID: "${PI5_UID}"
+      GID: "${PI5_GID}"
+      RW: "true"
+    volumes:
+      - ${PI5_NAS}:/storage
+  filebrowser:
+    image: gtstef/filebrowser:stable
+    container_name: filebrowser
+    restart: unless-stopped
+    user: "${PI5_UID}:${PI5_GID}"
+    ports:
+      - "8082:80"
+    environment:
+      FILEBROWSER_ADMIN_PASSWORD: "${FILEBROWSER_PASS}"
+    volumes:
+      - ${PI5_NAS}:/srv
+      - ${PI5_DIR}/data/filebrowser:/home/filebrowser/data

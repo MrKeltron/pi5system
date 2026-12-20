@@ -1,0 +1,15 @@
+# Plex media server. Put movies/shows/music in the NAS Media folder. (pi5system)
+services:
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PUID: "${PI5_UID}"
+      PGID: "${PI5_GID}"
+      TZ: "${PI5_TZ}"
+      VERSION: docker
+    volumes:
+      - ${PI5_DIR}/data/plex:/config
+      - ${PI5_NAS}/Media:/media

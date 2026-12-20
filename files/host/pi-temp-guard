@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""pi-temp-guard: keeps the CPU under the temperature limit.
+Lowers the maximum CPU speed in 100 MHz steps when it gets hot and raises it again when it
+cools down. Settings: /etc/default/pi-temp-guard   Log: journalctl -u pi-temp-guard"""
+import glob, time
+
+conf = {"HOT": "73", "COOL": "66", "MAX_KHZ": "", "FLOOR_KHZ": "1500000", "STEP_KHZ": "100000"}
+try:
+    for line in open("/etc/default/pi-temp-guard"):
+        line = line.split("#", 1)[0].strip()
+        if "=" in line:
+            k, v = line.split("=", 1)
+            conf[k.strip()] = v.strip().strip('"')
+except OSError:
+    pass
+
+HOT, COOL = int(float(conf["HOT"]) * 1000), int(float(conf["COOL"]) * 1000)
+STEP, FLOOR = int(conf["STEP_KHZ"]), int(conf["FLOOR_KHZ"])
+cpus = sorted(glob.glob("/sys/devices/system/cpu/cpu[0-9]*/cpufreq"))
+top = int(open(cpus[0] + "/cpuinfo_max_freq").read())
+if conf["MAX_KHZ"]:
+    top = min(top, int(conf["MAX_KHZ"]))
+FLOOR = min(FLOOR, top)
+cap = top
+
+def setcap(v):
+    for c in cpus:
+        with open(c + "/scaling_max_freq", "w") as f:
+            f.write(str(v))
+
+setcap(cap)
+print(f"guarding: slow down at {HOT/1000:.0f}C, speed up below {COOL/1000:.0f}C, max {top//1000} MHz", flush=True)
+while True:
+    t = int(open("/sys/class/thermal/thermal_zone0/temp").read())
+    new = cap
+    if t >= HOT and cap > FLOOR:
+        new = max(FLOOR, cap - STEP)
+    elif t <= COOL and cap < top:
+        new = min(top, cap + STEP)
+    if new != cap:
+        cap = new
+        setcap(cap)
+        print(f"temp {t/1000:.1f}C -> max CPU speed {cap//1000} MHz", flush=True)
+    time.sleep(2)

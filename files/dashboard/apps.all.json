@@ -1,0 +1,14 @@
+[
+  {"component": "ai", "name": "Pi AI", "container": "open-webui", "port": 3000, "path": "/", "icon": "AI",
+   "desc": "Chat with your own AI models. Also gives you an API key for other apps."},
+  {"component": "nas", "name": "Files", "container": "filebrowser", "port": 8082, "path": "/", "icon": "FS",
+   "desc": "Your NAS drive in the browser: upload, download, share files."},
+  {"component": "plex", "name": "Plex", "container": "plex", "port": 32400, "path": "/web", "icon": "PX",
+   "desc": "Stream movies, shows and music from the NAS to any screen."},
+  {"component": "remote", "name": "Remote Desktop", "container": "guacamole", "port": 8085, "path": "/guacamole/", "icon": "RD",
+   "desc": "Use the Pi's desktop or terminal from any browser."},
+  {"component": "portainer", "name": "Containers", "container": "portainer", "port": 9000, "path": "/", "icon": "CT",
+   "desc": "Portainer: start, stop, configure, add and remove apps."},
+  {"component": "traderadar", "name": "Trade Radar", "container": "trade-radar", "port": 0, "path": "", "icon": "TR",
+   "desc": "Polymarket alerts to your phone via ntfy. Runs in the background."}
+]

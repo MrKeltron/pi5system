@@ -1,0 +1,7 @@
+# never commit generated secrets, logs or downloads
+*.env
+secrets/
+*.log
+*.log.stress
+*.deb
+*.part

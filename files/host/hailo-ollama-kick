@@ -1,0 +1,20 @@
+#!/bin/bash
+# hailo-ollama-kick (pi5system)
+# The Hailo driver is blacklisted for early boot (loading it that early can hang the boot),
+# so it gets loaded here, after Docker is up. Then the hailo-ollama container is started if
+# Docker gave up on it because /dev/hailo0 did not exist yet. A container you stopped
+# yourself is left alone.
+if [ ! -e /dev/hailo0 ]; then
+  lsmod | grep -q '^hailo1x_pci' && rmmod hailo1x_pci   # an early copy that loaded without firmware
+  modprobe hailo1x_pci
+fi
+for _ in $(seq 1 30); do [ -e /dev/hailo0 ] && break; sleep 1; done
+[ -e /dev/hailo0 ] || { echo "AI Hat not found"; exit 0; }
+for _ in $(seq 1 60); do docker info >/dev/null 2>&1 && break; sleep 1; done
+running=$(docker inspect -f '{{.State.Running}}' hailo-ollama 2>/dev/null) || exit 0
+err=$(docker inspect -f '{{.State.Error}}' hailo-ollama)
+code=$(docker inspect -f '{{.State.ExitCode}}' hailo-ollama)
+if [ "$running" != "true" ] && { [ -n "$err" ] || [ "$code" = "255" ] || [ "$code" = "128" ]; }; then
+  echo "starting hailo-ollama (last error: ${err:-exit $code})"
+  docker start hailo-ollama
+fi
